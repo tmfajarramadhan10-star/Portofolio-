@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TM. Fajar Ramadan — Koordinator Lapangan Logistik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#132743;
+    --navy-deep:#0B1B30;
+    --steel:#5B6B7F;
+    --amber:#D68910;
+    --paper:#F5F3EE;
+    --paper-line:#DED8C9;
+    --ink:#20242B;
+    --ink-soft:#4A5058;
+    --ok:#3C6E47;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--amber); color:#fff;}
+
+  a{color:inherit;}
+
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* ===== Top ticker bar ===== */
+  .ticker-bar{
+    background:var(--navy-deep);
+    color:#B9C4D4;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    padding:7px 0;
+    overflow:hidden;
+    white-space:nowrap;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .ticker-track{
+    display:inline-block;
+    padding-left:100%;
+    animation:ticker 32s linear infinite;
+  }
+  @keyframes ticker{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-100%);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{animation:none; padding-left:16px;}
+  }
+
+  /* ===== Header / Manifest hero ===== */
+  header{
+    background:var(--navy);
+    color:#EDEFF2;
+    position:relative;
+    overflow:hidden;
+  }
+  header::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 2px, transparent 2px 14px);
+    pointer-events:none;
+  }
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  .hero-inner{
+    padding:52px 0 40px;
+    position:relative;
+  }
+  .doc-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    color:var(--amber);
+    border:1px solid rgba(214,137,16,.5);
+    padding:5px 10px;
+    border-radius:2px;
+    margin-bottom:26px;
+  }
+  .doc-tag .dot{width:6px; height:6px; border-radius:50%; background:var(--amber);}
+
+  h1{
+    font-family:'Roboto Slab', serif;
+    font-weight:800;
+    font-size:clamp(34px, 6vw, 54px);
+    line-height:1.05;
+    letter-spacing:-.01em;
+  }
+  .role-line{
+    margin-top:14px;
+    font-size:18px;
+    color:#AEB9C9;
+    font-weight:500;
+    max-width:560px;
+  }
+  .role-line strong{color:#fff; font-weight:600;}
+
+  .contact-strip{
+    margin-top:34px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .contact-strip a, .contact-strip span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.14);
+    padding:9px 13px;
+    border-radius:2px;
+    text-decoration:none;
+    color:#DDE3EA;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    transition:background .15s, border-color .15s;
+  }
+  .contact-strip a:hover{background:rgba(214,137,16,.16); border-color:var(--amber);}
+
+  /* ===== Manifest stamp / status block ===== */
+  .stamp-row{
+    display:flex;
+    gap:0;
+    border-top:1px solid rgba(255,255,255,.14);
+    margin-top:44px;
+  }
+  .stamp{
+    flex:1;
+    padding:16px 20px;
+    border-right:1px solid rgba(255,255,255,.14);
+  }
+  .stamp:last-child{border-right:none;}
+  .stamp .k{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:.12em;
+    color:#8492A4;
+    text-transform:uppercase;
+  }
+  .stamp .v{
+    margin-top:6px;
+    font-weight:600;
+    font-size:15px;
+    color:#fff;
+  }
+
+  /* ===== Sections ===== */
+  main{max-width:920px; margin:0 auto; padding:0 28px;}
+  section{padding:56px 0;}
+  section + section{border-top:1px solid var(--paper-line);}
+
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:30px;
+  }
+  .sec-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--amber);
+    font-weight:700;
+  }
+  .sec-title{
+    font-family:'Roboto Slab', serif;
+    font-weight:700;
+    font-size:24px;
+    letter-spacing:-.01em;
+  }
+  .sec-rule{
+    flex:1;
+    height:1px;
+    background:var(--paper-line);
+  }
+
+  /* Profile */
+  .profile-text{
+    font-size:17px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    max-width:680px;
+  }
+  .profile-text strong{color:var(--ink);}
+
+  /* Experience — manifest line items */
+  .job{
+    border:1px solid var(--paper-line);
+    background:#fff;
+    margin-bottom:18px;
+    position:relative;
+  }
+  .job-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    padding:18px 22px;
+    background:#FBFAF6;
+    border-bottom:1px solid var(--paper-line);
+  }
+  .job-title{
+    font-family:'Roboto Slab', serif;
+    font-weight:700;
+    font-size:18px;
+  }
+  .job-org{
+    margin-top:4px;
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  .job-period{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--navy);
+    background:rgba(214,137,16,.14);
+    border:1px solid rgba(214,137,16,.35);
+    padding:5px 9px;
+    white-space:nowrap;
+    border-radius:2px;
+  }
+  .job-body{padding:18px 22px 20px;}
+  .job-body ul{list-style:none;}
+  .job-body li{
+    position:relative;
+    padding-left:20px;
+    font-size:15px;
+    line-height:1.65;
+    color:var(--ink-soft);
+    margin-bottom:9px;
+  }
+  .job-body li:last-child{margin-bottom:0;}
+  .job-body li::before{
+    content:"—";
+    position:absolute; left:0; top:0;
+    color:var(--amber);
+    font-weight:700;
+  }
+
+  /* Education */
+  .edu-card{
+    border:1px solid var(--paper-line);
+    background:#fff;
+    padding:22px;
+    display:flex;
+    gap:22px;
+    align-items:flex-start;
+  }
+  .edu-mark{
+    font-family:'Roboto Slab', serif;
+    font-weight:800;
+    font-size:26px;
+    color:var(--navy);
+    background:var(--paper);
+    border:1px solid var(--paper-line);
+    width:58px; height:58px;
+    flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .edu-title{font-family:'Roboto Slab', serif; font-weight:700; font-size:17px;}
+  .edu-org{font-size:14.5px; color:var(--ink-soft); margin-top:4px;}
+  .edu-meta{
+    margin-top:10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--steel);
+  }
+  .edu-focus{margin-top:10px; font-size:14px; color:var(--ink-soft); line-height:1.6;}
+
+  /* Skills — cargo manifest grid */
+  .skill-groups{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1px;
+    background:var(--paper-line);
+    border:1px solid var(--paper-line);
+  }
+  @media (max-width:640px){ .skill-groups{grid-template-columns:1fr;} }
+  .skill-group{background:#fff; padding:22px;}
+  .skill-group h4{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--navy);
+    margin-bottom:14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .skill-group h4::before{
+    content:"";
+    width:8px; height:8px;
+    background:var(--amber);
+  }
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-size:13px;
+    padding:7px 12px;
+    background:var(--paper);
+    border:1px solid var(--paper-line);
+    color:var(--ink-soft);
+  }
+
+  /* Footer / CTA */
+  footer{
+    background:var(--navy-deep);
+    color:#C6CFDA;
+    padding:50px 0 34px;
+  }
+  .cta-title{
+    font-family:'Roboto Slab', serif;
+    font-size:26px;
+    color:#fff;
+    font-weight:700;
+    max-width:480px;
+    line-height:1.3;
+  }
+  .cta-row{
+    margin-top:24px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:13px 20px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:.05em;
+    text-decoration:none;
+    border-radius:2px;
+    transition:transform .12s ease, background .15s;
+  }
+  .btn-primary{background:var(--amber); color:#1a1000; font-weight:700;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1px solid rgba(255,255,255,.25); color:#fff;}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);}
+  .foot-note{
+    margin-top:38px;
+    padding-top:18px;
+    border-top:1px solid rgba(255,255,255,.1);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:#7C889A;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  /* fade-in on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{opacity:1; transform:none;}
+
+  :focus-visible{outline:2px solid var(--amber); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+  <div class="ticker-bar">
+    <div class="ticker-track mono">
+      MANIFEST NO. TFR-2026-08 &nbsp;&nbsp;•&nbsp;&nbsp; STATUS: AVAILABLE FOR ASSIGNMENT &nbsp;&nbsp;•&nbsp;&nbsp; DOMISILI: KAB. NAGAN RAYA, ACEH &nbsp;&nbsp;•&nbsp;&nbsp; SIAP DITEMPATKAN &nbsp;&nbsp;•&nbsp;&nbsp; MANIFEST NO. TFR-2026-08 &nbsp;&nbsp;•&nbsp;&nbsp; STATUS: AVAILABLE FOR ASSIGNMENT &nbsp;&nbsp;•&nbsp;&nbsp; DOMISILI: KAB. NAGAN RAYA, ACEH &nbsp;&nbsp;•&nbsp;&nbsp; SIAP DITEMPATKAN &nbsp;&nbsp;•&nbsp;&nbsp;
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap hero-inner">
+      <div class="doc-tag"><span class="dot"></span>PROFIL PROFESIONAL — DOKUMEN TERVERIFIKASI</div>
+      <h1>TM. Fajar<br>Ramadan</h1>
+      <p class="role-line"><strong>Koordinator Lapangan Logistik</strong> — mengelola tim, jadwal, dan distribusi barang dengan pendekatan tata kelola administrasi publik.</p>
+
+      <div class="contact-strip">
+        <a href="mailto:tmfajarramadhan10@gmail.com">✉ tmfajarramadhan10@gmail.com</a>
+        <a href="tel:+6285261747403">☎ +62 852-6174-7403</a>
+        <span>📍 Kab. Nagan Raya, Aceh</span>
+      </div>
+
+      <div class="stamp-row">
+        <div class="stamp">
+          <div class="k">Pendidikan</div>
+          <div class="v">S1 Adm. Publik</div>
+        </div>
+        <div class="stamp">
+          <div class="k">IPK</div>
+          <div class="v">3.54 / 4.00</div>
+        </div>
+        <div class="stamp">
+          <div class="k">Tim Dikelola</div>
+          <div class="v">15+ Personel</div>
+        </div>
+        <div class="stamp">
+          <div class="k">Sejak</div>
+          <div class="v">Apr 2026</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="profil" class="reveal">
+      <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">Ringkasan Profil</span><span class="sec-rule"></span></div>
+      <p class="profile-text">
+        <strong>Koordinator Lapangan / Foreman Logistik</strong> dengan pengalaman langsung mengelola tim operasional, penjadwalan tenaga kerja, koordinasi armada, dan pengawasan proses bongkar-muat barang. Lulusan <strong>S1 Ilmu Administrasi Publik</strong> dengan pemahaman kuat pada tata kelola organisasi dan manajemen SDM. Terbiasa bekerja dengan target, disiplin waktu, dan siap ditempatkan di lokasi kerja mana pun sesuai kebutuhan perusahaan.
+      </p>
+    </section>
+
+    <section id="pengalaman" class="reveal">
+      <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">Pengalaman Profesional</span><span class="sec-rule"></span></div>
+
+      <div class="job">
+        <div class="job-head">
+          <div>
+            <div class="job-title">Koordinator Lapangan Logistik</div>
+            <div class="job-org">Jasa Prima Logistik — Kab. Nagan Raya, Aceh</div>
+          </div>
+          <div class="job-period">APR 2026 — SEKARANG</div>
+        </div>
+        <div class="job-body">
+          <ul>
+            <li>Mengkoordinasikan tenaga kerja buruh dalam proses bongkar-muat barang, memimpin tim lapangan lebih dari 15 personel.</li>
+            <li>Menyusun jadwal kerja serta hari libur tenaga kerja agar operasional tetap optimal.</li>
+            <li>Mengatur penjadwalan dan penempatan armada mobil/truk pengangkut secara efisien.</li>
+            <li>Mengawasi kinerja tim serta proses inventory control untuk menjaga keamanan stok barang.</li>
+            <li>Menyusun laporan operasional dan administrasi harian menggunakan MS Office.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div>
+            <div class="job-title">Mahasiswa Magang — Administrasi &amp; Pelayanan Publik</div>
+            <div class="job-org">Instansi Pemerintah — Banda Aceh</div>
+          </div>
+          <div class="job-period">2024</div>
+        </div>
+        <div class="job-body">
+          <ul>
+            <li>Menjalankan tugas administrasi harian dan pengolahan data dasar untuk mendukung birokrasi instansi.</li>
+            <li>Membantu penyusunan konsep dokumen publik menggunakan Microsoft Word dan dasar copywriting.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="pendidikan" class="reveal">
+      <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">Pendidikan</span><span class="sec-rule"></span></div>
+      <div class="edu-card">
+        <div class="edu-mark">UIN</div>
+        <div>
+          <div class="edu-title">S1 Ilmu Administrasi Negara (Publik)</div>
+          <div class="edu-org">Universitas Islam Negeri (UIN) Ar-Raniry, Banda Aceh</div>
+          <div class="edu-meta">AGU 2021 — JAN 2026 &nbsp;·&nbsp; IPK 3.54 / 4.00</div>
+          <div class="edu-focus">Fokus studi: Manajemen Sumber Daya Manusia (SDM), Tata Kelola Organisasi, dan Analisis Kebijakan.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="keahlian" class="reveal">
+      <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">Keahlian Utama</span><span class="sec-rule"></span></div>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h4>Operasional &amp; Logistik</h4>
+          <div class="chip-row">
+            <span class="chip">Koordinasi Distribusi Barang</span>
+            <span class="chip">Penjadwalan Armada</span>
+            <span class="chip">Manajemen Tenaga Kerja</span>
+            <span class="chip">Inventory Control</span>
+            <span class="chip">Pengawasan Bongkar-Muat</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Kepemimpinan &amp; Administrasi</h4>
+          <div class="chip-row">
+            <span class="chip">Manajemen Tim Lapangan</span>
+            <span class="chip">Tata Kelola Administrasi</span>
+            <span class="chip">Manajemen SDM</span>
+            <span class="chip">Pelaporan Operasional</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Keterampilan Digital</h4>
+          <div class="chip-row">
+            <span class="chip">Microsoft Word</span>
+            <span class="chip">Microsoft Excel</span>
+            <span class="chip">Pengolahan Data</span>
+            <span class="chip">Dasar Copywriting</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Soft Skills</h4>
+          <div class="chip-row">
+            <span class="chip">Kepemimpinan</span>
+            <span class="chip">Kerja Sama Tim</span>
+            <span class="chip">Komunikasi Interpersonal</span>
+            <span class="chip">Problem Solving</span>
+            <span class="chip">Adaptabilitas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="cta-title">Tertarik berkolaborasi atau membuka posisi yang sesuai? Hubungi langsung.</div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:tmfajarramadhan10@gmail.com">✉ Kirim Email</a>
+        <a class="btn btn-ghost" href="tel:+6285261747403">☎ Telepon / WhatsApp</a>
+      </div>
+      <div class="foot-note">
+        <span>© 2026 TM. FAJAR RAMADAN</span>
+        <span>DOKUMEN INI DIPERBARUI SECARA BERKALA</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:.12});
+  els.forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
